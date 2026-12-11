@@ -1,0 +1,38 @@
+# Node / frontend
+node_modules/
+dist/
+.vite/
+*.local
+*.tsbuildinfo
+frontend/vite.config.js
+frontend/vite.config.d.ts
+
+# Java / backend
+target/
+*.class
+.mvn/wrapper/maven-wrapper.jar
+
+# Python / AI
+__pycache__/
+*.pyc
+.venv/
+venv/
+.pytest_cache/
+ai-service/.data/
+*.sqlite3
+
+# Env / secrets
+.env
+.env.local
+*.pem
+
+# OS / editors
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.iml
+
+# Runtime
+logs/
+*.log

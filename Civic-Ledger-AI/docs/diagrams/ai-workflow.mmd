@@ -1,0 +1,11 @@
+flowchart LR
+  DB[("PostgreSQL<br/>expenditures, payments,<br/>budgets, vendors")] --> PB["Backend payload builder"]
+  PB --> API["FastAPI request validation"]
+  API --> ENG["Model registry + engine<br/>deterministic models"]
+  ENG --> RES["Signals + factors<br/>+ model version<br/>+ disclaimer"]
+  RES --> DED["Backend validation<br/>and de-duplication"]
+  DED --> STORE[("anomaly_alert<br/>persisted signal")]
+  STORE --> UI["Anomalies workspace"]
+  UI --> HR["Human review"]
+  HR --> DEC[("review_decision<br/>append-only history")]
+  DEC --> STORE

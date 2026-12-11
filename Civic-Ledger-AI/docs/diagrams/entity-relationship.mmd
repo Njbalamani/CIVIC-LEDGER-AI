@@ -1,0 +1,26 @@
+erDiagram
+    government_department ||--o{ budget : owns
+    government_department ||--o{ expenditure : incurs
+    government_department ||--o{ procurement : runs
+    government_department ||--o{ public_project : delivers
+    fiscal_year ||--o{ budget : covers
+    fiscal_year ||--o{ expenditure : covers
+    budget ||--o{ budget_allocation : contains
+    budget ||--o{ budget_revision : revised_by
+    budget_allocation ||--o{ expenditure : funds
+    vendor ||--o{ expenditure : supplied
+    vendor ||--o{ payment : receives
+    vendor ||--o{ bid : submits
+    vendor ||--o{ contract : holds
+    public_project ||--o{ expenditure : consumes
+    public_project ||--o{ project_milestone : tracks
+    procurement ||--o{ tender : issued_via
+    procurement ||--o{ contract : results_in
+    procurement ||--o{ payment : paid_by
+    tender ||--o{ bid : receives
+    contract ||--o{ payment : settled_by
+    expenditure ||--o{ anomaly_alert : flagged_in
+    vendor ||--o{ anomaly_alert : flagged_in
+    anomaly_alert ||--o{ review_decision : reviewed_by
+    audit_case ||--o{ audit_finding : contains
+    app_user }o--|| government_department : belongs_to

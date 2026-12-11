@@ -1,0 +1,27 @@
+sequenceDiagram
+    autonumber
+    actor User
+    participant UI as React SPA
+    participant API as Spring Boot backend
+    participant AI as FastAPI analytics
+    participant DB as PostgreSQL
+    User->>UI: Open internal or public route
+    UI->>UI: ProtectedRoute and role-aware navigation
+    UI->>API: Request with Bearer JWT
+    API->>API: Authenticate and authorise role
+    API->>API: Validate payload and business rules
+    alt Read or aggregate
+        API->>DB: Query
+        DB-->>API: Rows
+    else Financial mutation
+        API->>DB: Transaction write
+        API->>DB: Append audit entry
+        DB-->>API: Commit
+    else AI review request
+        API->>DB: Assemble records and budget context
+        API->>AI: Analysis payload
+        AI-->>API: Findings, factors, model version, disclaimer
+        API->>DB: Persist alerts or findings
+    end
+    API-->>UI: JSON DTO
+    UI-->>User: Render dashboard, form result, or public report

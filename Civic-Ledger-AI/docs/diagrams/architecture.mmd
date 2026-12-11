@@ -1,0 +1,19 @@
+flowchart TB
+  B["<b>Browser</b><br/>Internal dashboard + public portal"]
+  subgraph DC["Docker Compose stack"]
+    F["<b>frontend</b><br/>React SPA + nginx<br/>host port 3000"]
+    BE["<b>backend</b><br/>Spring Boot 3.3<br/>JWT auth + domain services<br/>host port 8080"]
+    AI["<b>ai-service</b><br/>FastAPI + scikit-learn<br/>model registry + engine<br/>host port 8000"]
+    PG[("<b>PostgreSQL 16</b><br/>system of record<br/>Flyway schema")]
+    RD[("<b>Redis 7</b><br/>provisioned cache<br/>extension point")]
+    VOL[("/data volume<br/>model metadata<br/>inference history")]
+    LOG["<b>audit_log</b><br/>actor, action, entity<br/>timestamp, IP"]
+  end
+  B -->|"HTTP"| F
+  F -->|"/api reverse proxy"| BE
+  BE -->|"JPA / transactions"| PG
+  BE -.->|"provisioned, not critical path"| RD
+  BE -->|"REST JSON<br/>snake_case"| AI
+  AI --> VOL
+  BE -->|"append entry"| LOG
+  LOG --> PG

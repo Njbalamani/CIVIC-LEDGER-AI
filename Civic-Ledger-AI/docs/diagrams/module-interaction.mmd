@@ -1,0 +1,48 @@
+flowchart LR
+  subgraph Web["REST controllers"]
+    AC["Auth"]
+    BC["Budget / Department"]
+    EC["Expenditure / Payment"]
+    PC["Procurement / Vendor"]
+    JC["Project"]
+    ANC["Analytics"]
+    ALC["Anomaly"]
+    AUC["Audit"]
+    PUC["Public"]
+  end
+  subgraph Service["Domain services"]
+    AS["AuthService"]
+    BS["BudgetService"]
+    ES["ExpenditureService"]
+    PS["PaymentService"]
+    PRS["ProcurementService"]
+    VS["VendorService"]
+    JS["ProjectService"]
+    ANS["AnalyticsService"]
+    ALS["AnomalyService"]
+    AUS["AuditService"]
+    PUS["PublicService"]
+    AIC["AiClient"]
+    ATS["AuditTrailService"]
+  end
+  REPO["Spring Data repositories"]
+  DB[("PostgreSQL")]
+  AI["FastAPI analytics"]
+  AC --> AS
+  BC --> BS
+  EC --> ES
+  EC --> PS
+  PC --> PRS
+  PC --> VS
+  JC --> JS
+  ANC --> ANS
+  ALC --> ALS
+  AUC --> AUS
+  PUC --> PUS
+  Service --> REPO
+  REPO --> DB
+  ANS --> AIC
+  ALS --> AIC
+  AIC --> AI
+  Service --> ATS
+  ATS --> REPO

@@ -1,0 +1,36 @@
+flowchart LR
+  FA(["Finance Admin"])
+  DO(["Department Officer"])
+  PO(["Procurement Officer"])
+  AU(["Auditor"])
+  PU(["Public User"])
+  subgraph Internal["Internal application"]
+    M1["Manage budgets,<br/>allocations, revisions"]
+    M2["Record expenditure<br/>and payments"]
+    M3["Run procurement,<br/>tenders, awards, contracts"]
+    M4["Manage projects<br/>and milestones"]
+    M5["Review AI signals"]
+    M6["Manage audit cases,<br/>findings, audit log"]
+    M7["View analytics<br/>and forecasts"]
+  end
+  subgraph Public["Public portal"]
+    M8["View published budgets,<br/>projects, tenders, reports"]
+  end
+  FA --> M1
+  FA --> M2
+  FA --> M3
+  FA --> M4
+  FA --> M5
+  FA --> M6
+  FA --> M7
+  DO --> M1
+  DO --> M2
+  DO --> M4
+  DO --> M7
+  PO --> M3
+  PO --> M5
+  PO --> M7
+  AU --> M5
+  AU --> M6
+  AU --> M7
+  PU --> M8

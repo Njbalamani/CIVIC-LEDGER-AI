@@ -1,0 +1,30 @@
+flowchart TB
+  Browser["Browser<br/>localhost:3000"]
+  subgraph Host["Docker host — Compose project 'civicledger'"]
+    subgraph Frontend["frontend container"]
+      NG["nginx :80<br/>SPA + /api proxy<br/>host :3000"]
+    end
+    subgraph Backend["backend container"]
+      SB["Spring Boot :8080<br/>host :8080 or BACKEND_HOST_PORT"]
+    end
+    subgraph AI["ai-service container"]
+      FA["FastAPI :8000<br/>host :8000 or AI_HOST_PORT"]
+    end
+    subgraph Postgres["postgres container"]
+      PG[("PostgreSQL :5432<br/>host :5432 or POSTGRES_HOST_PORT")]
+    end
+    subgraph Redis["redis container"]
+      RD[("Redis :6379<br/>host :6379 or REDIS_HOST_PORT")]
+    end
+    V1[("civicledger_pgdata")]
+    V2[("civicledger_redisdata")]
+    V3[("civicledger_aidata")]
+    PG --- V1
+    RD --- V2
+    FA --- V3
+  end
+  Browser --> NG
+  NG -->|"/api/*"| SB
+  SB -->|"JPA"| PG
+  SB -->|"cache extension"| RD
+  SB -->|"REST"| FA

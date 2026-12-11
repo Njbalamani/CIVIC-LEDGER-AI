@@ -1,0 +1,35 @@
+flowchart LR
+  subgraph Sources["Data sources"]
+    F["Finance forms"]
+    D["Department forms"]
+    P["Procurement forms"]
+    PJ["Project forms"]
+    A["Audit forms"]
+  end
+  V["<b>Validation + authorisation</b><br/>JWT, role checks, bean validation,<br/>service rules"]
+  S["<b>Domain services</b><br/>budgets, expenditure, payments,<br/>procurement, projects, audit"]
+  T{"Transaction boundary"}
+  DB[("<b>PostgreSQL</b><br/>system of record")]
+  L["<b>audit_log</b><br/>append-only evidence"]
+  AG["<b>Aggregate queries</b><br/>KPI, department, category, month"]
+  AI["<b>FastAPI analytics</b><br/>anomaly, duplicate, forecast,<br/>risk, screening"]
+  SIG["<b>Review signals</b><br/>factors, severity, model version"]
+  PUB["<b>Public filtering</b><br/>published aggregates only"]
+  OUT["Dashboards, reports,<br/>public portal"]
+  F --> V
+  D --> V
+  P --> V
+  PJ --> V
+  A --> V
+  V --> S
+  S --> T
+  T --> DB
+  T --> L
+  L --> DB
+  DB --> AG
+  AG --> OUT
+  AG --> AI
+  AI --> SIG
+  SIG --> DB
+  DB --> PUB
+  PUB --> OUT
